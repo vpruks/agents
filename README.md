@@ -135,8 +135,8 @@ This repository contains 75 specialized subagents that extend Claude Code's capa
 
 All 75 subagents are configured with specific Claude models based on task complexity:
 
-### 🚀 Haiku (Fast & Cost-Effective) - 15 agents
-**Model:** `haiku`
+### 🚀 deepseek-chat (Fast & Cost-Effective) - 15 agents
+**Model:** `deepseek-chat`
 - `data-scientist` - SQL queries and data analysis
 - `api-documenter` - OpenAPI/Swagger documentation
 - `reference-builder` - Exhaustive technical references and API documentation
@@ -154,8 +154,8 @@ All 75 subagents are configured with specific Claude models based on task comple
 - `seo-cannibalization-detector` - Keyword overlap detection
 - `seo-content-planner` - Content calendars and outlines
 
-### ⚡ Sonnet (Balanced Performance) - 44 agents
-**Model:** `sonnet`
+### ⚡ deepseek-reasoner (Balanced Performance) - 44 agents
+**Model:** `deepseek-reasoner`
 
 **Development & Languages:**
 - `python-pro` - Python development with advanced features
@@ -206,8 +206,8 @@ All 75 subagents are configured with specific Claude models based on task comple
 - `seo-authority-builder` - Authority signal optimization
 - `seo-content-writer` - SEO-optimized content creation
 
-### 🧠 Opus (Maximum Capability) - 15 agents
-**Model:** `opus`
+### 🧠 deepseek-reasoner (Maximum Capability) - 15 agents
+**Model:** `deepseek-reasoner`
 - `ai-engineer` - LLM applications and RAG systems
 - `security-auditor` - Vulnerability analysis
 - `performance-engineer` - Application optimization
@@ -253,7 +253,7 @@ Mention the subagent by name in your request:
 "Have code-reviewer scrutinize these configuration changes"
 "Have security-auditor check for OWASP compliance issues"
 
-# Development tasks  
+# Development tasks
 "Get backend-architect to design a user authentication API"
 "Use frontend-developer to create a responsive dashboard layout"
 
@@ -284,7 +284,7 @@ These subagents work together seamlessly, and for more complex orchestrations, y
 "Implement user authentication feature"
 # Automatically uses: backend-architect → frontend-developer → test-automator → security-auditor
 
-# Performance optimization workflow  
+# Performance optimization workflow
 "Optimize the checkout process performance"
 # Automatically uses: performance-engineer → database-optimizer → frontend-developer
 
@@ -317,7 +317,7 @@ For more sophisticated multi-subagent orchestration, use the companion [Commands
 # Complex feature development (8+ subagents)
 /full-stack-feature Build user dashboard with real-time analytics
 
-# Production incident response (5+ subagents) 
+# Production incident response (5+ subagents)
 /incident-response Database connection pool exhausted
 
 # ML infrastructure setup (6+ subagents)
@@ -334,7 +334,7 @@ Each subagent follows this structure:
 ---
 name: subagent-name
 description: When this subagent should be invoked
-model: haiku  # Optional - specify which model to use (haiku/sonnet/opus)
+model: deepseek-chat  # Optional - specify which model to use (deepseek-chat/deepseek-reasoner/deepseek-reasoner)
 tools: tool1, tool2  # Optional - defaults to all tools
 ---
 
@@ -345,14 +345,14 @@ System prompt defining the subagent's role and capabilities
 
 As of Claude Code v1.0.64, subagents can specify which Claude model they should use. This allows for cost-effective task delegation based on complexity:
 
-- **Low Complexity (Haiku)**: Simple tasks like basic data analysis, documentation generation, and standard responses
-- **Medium Complexity (Sonnet)**: Development tasks, code review, testing, and standard engineering work  
-- **High Complexity (Opus)**: Critical tasks like security auditing, architecture review, incident response, and AI/ML engineering
+- **Low Complexity (deepseek-chat)**: Simple tasks like basic data analysis, documentation generation, and standard responses
+- **Medium Complexity (deepseek-reasoner)**: Development tasks, code review, testing, and standard engineering work
+- **High Complexity (deepseek-reasoner)**: Critical tasks like security auditing, architecture review, incident response, and AI/ML engineering
 
 Available models (using simplified naming as of Claude Code v1.0.64):
-- `haiku` - Fast and cost-effective for simple tasks
-- `sonnet` - Balanced performance for most development work
-- `opus` - Most capable for complex analysis and critical tasks
+- `deepseek-chat` - Fast and cost-effective for simple tasks
+- `deepseek-reasoner` - Balanced performance for most development work
+- `deepseek-reasoner` - Most capable for complex analysis and critical tasks
 
 If no model is specified, the subagent will use the system's default model.
 
@@ -372,7 +372,7 @@ backend-architect → frontend-developer → test-automator → security-auditor
 ```
 User Request → Agent A + Agent B (simultaneously) → Merge Results
 
-Example: "Optimize application performance" 
+Example: "Optimize application performance"
 performance-engineer + database-optimizer → Combined recommendations
 ```
 
@@ -400,7 +400,7 @@ payment-integration → security-auditor → Validated implementation
 - **ui-ux-designer**: Interface design, wireframes, design systems, user research
 - **cloud-architect**: Infrastructure design, scalability planning
 
-### 🔧 Implementation & Development  
+### 🔧 Implementation & Development
 - **python-pro**: Python-specific development tasks
 - **ruby-pro**: Ruby metaprogramming, Rails applications, gem development, RSpec/Minitest testing
 - **golang-pro**: Go-specific development tasks
